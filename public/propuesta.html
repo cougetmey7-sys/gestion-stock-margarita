@@ -140,6 +140,23 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
   section { padding-block: 40px; }
   .includes, .price-grid, .cols { grid-template-columns: minmax(0, 1fr); }
 }
+@media print {
+  @page { size: A4; margin: 12mm 12mm; }
+  html, body { background: #fbfaf6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 14px; }
+  .wrap { max-width: none; padding: 0 4mm; }
+  section { padding-block: 22px; }
+  .hero { padding-block: 26px; }
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .includes, .price-grid, .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .price, .plan, .box, .cond, .calc-wrap, .includes li, .steps li, .section-head { break-inside: avoid; }
+  h2, h3, .eyebrow { break-after: avoid; }
+  .amount { font-size: 46px; }
+  .plans { gap: 10px; }
+  .plan { padding: 16px; }
+  .plan .big { font-size: 24px; white-space: nowrap; }
+  .plan .month div { display: grid; gap: 0; }
+}
 </style>
 </head>
 <body>
@@ -149,8 +166,8 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
     <h1>Sistema de gestión para <span>Margarita Polirrubro</span></h1>
     <p class="lead">Stock, ventas, cuentas corrientes de clientes y proveedores, precios y reportes, hecho a medida para el local y con atención directa por WhatsApp.</p>
     <div class="meta">
-      <span>Para: <b>Fede · Margarita Polirrubro</b></span>
-      <span>Fecha: <b>30/10/2026</b></span>
+      <span>Para: <b>Fede y Mili · Margarita Polirrubro</b></span>
+      <span>Fecha: <b>10/12/2026</b></span>
       <span>Validez: <b>15 días</b></span>
     </div>
   </div>
@@ -173,7 +190,8 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
         <li><div><b>Gastos fijos</b><span>Alquiler, servicios e impuestos con su vencimiento, y aviso de lo que falta pagar.</span></div></li>
         <li><div><b>Reportes y Excel</b><span>Ventas del mes, cobros y pagos, y carga o descarga de planillas.</span></div></li>
         <li><div><b>Con la marca del local</b><span>Logo, colores y datos de Margarita en todas las pantallas.</span></div></li>
-        <li><div><b>En cualquier dispositivo</b><span>Celular, tablet o computadora, sin instalar nada.</span></div></li>
+        <li><div><b>Usuario para empleados</b><span>Cargan y cobran ventas sin ver costos, gastos, compras ni los totales del negocio.</span></div></li>
+        <li><div><b>En cualquier dispositivo</b><span>Celular, tablet o computadora con internet, sin instalar nada.</span></div></li>
       </ul>
     </div>
   </section>
@@ -190,7 +208,7 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
           <span class="label">Implementación · pago único</span>
           <div class="was">Precio de lista <s>USD 2.000</s></div>
           <div class="amount">USD 900</div>
-          <div class="save">Ahorrás USD 1.100</div>
+          <div class="save">Ahorran USD 1.100</div>
           <p>Sistema personalizado con la marca del local, carga inicial de productos, clientes y proveedores desde sus planillas, puesta en marcha y capacitación.</p>
         </div>
         <div class="price">
@@ -198,7 +216,7 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
           <span class="label">Abono mensual</span>
           <div class="was">Precio de lista <s>USD 300/mes</s></div>
           <div class="amount">USD 100<small>/mes</small></div>
-          <div class="save">Ahorrás USD 200 por mes</div>
+          <div class="save">Ahorran USD 200 por mes</div>
           <p>Servidor y base de datos en la nube, mantenimiento, actualizaciones, ajustes menores y soporte directo por WhatsApp.</p>
         </div>
       </div>
@@ -209,7 +227,7 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
       <div class="calc-wrap">
         <table class="calc">
           <thead>
-            <tr><th>Primer año</th><th class="n">Precio de lista</th><th class="n">Precio para vos</th></tr>
+            <tr><th>Primer año</th><th class="n">Precio de lista</th><th class="n">Precio para ustedes</th></tr>
           </thead>
           <tbody>
             <tr><td>Implementación (pago único)</td><td class="n strike">USD 2.000</td><td class="n">USD 900</td></tr>
@@ -218,7 +236,7 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
           </tbody>
         </table>
       </div>
-      <p class="save" style="margin-top: 14px">En el primer año ahorrás USD 3.500 frente al precio de lista.</p>
+      <p class="save" style="margin-top: 14px">En el primer año ahorran USD 3.500 frente al precio de lista.</p>
     </div>
   </section>
 
@@ -249,9 +267,37 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
   <section>
     <div class="wrap">
       <div class="section-head">
+        <p class="eyebrow">Importante</p>
+        <h2>El sistema funciona solo con internet</h2>
+        <p class="lead">La información del local se guarda en un servidor en la nube. Eso permite entrar desde cualquier celular o computadora y que los datos estén siempre a salvo, pero también significa que, si se corta internet, no se pueden cargar ventas hasta que vuelva la conexión.</p>
+      </div>
+      <div class="cols">
+        <div class="box">
+          <h3>Qué recomiendo para los cortes</h3>
+          <ul>
+            <li><b>Datos del celular:</b> compartir internet desde el teléfono a la computadora o tablet. Se activa en segundos.</li>
+            <li><b>Módem 4G de respaldo:</b> si los cortes son seguidos, un módem con chip de datos mantiene el local conectado. Es una compra única y de bajo costo.</li>
+            <li>Mientras tanto, anotar las ventas en papel y cargarlas apenas vuelva internet.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Opcional a futuro</h3>
+          <ul>
+            <li>Se puede desarrollar un <b>modo sin conexión para ventas</b>: el sistema guarda las ventas en el equipo durante el corte y las envía solas cuando vuelve internet.</li>
+            <li>Es una función nueva y se presupuesta por separado.</li>
+            <li>La factura electrónica de ARCA necesita internet siempre, con o sin este sistema.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
         <p class="eyebrow">Condiciones</p>
         <h2>Cómo se paga</h2>
-        <p class="lead">La implementación se puede pagar de tres formas. Elegí la que mejor te quede. El abono de USD 100 se paga todos los meses, sumado a la cuota del plan que elijas.</p>
+        <p class="lead">La implementación se puede pagar de tres formas. Elijan la que mejor les quede. El abono de USD 100 se paga todos los meses, sumado a la cuota del plan que elijan.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -326,8 +372,8 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
   <section class="close">
     <div class="wrap">
       <p class="eyebrow">Contacto</p>
-      <h2 style="margin-top: 10px">¿Arrancamos, Fede?</h2>
-      <p class="lead" style="margin-top: 12px">Si te cierra, respondeme por WhatsApp y coordinamos la activación. Cualquier duda la vemos juntos.</p>
+      <h2 style="margin-top: 10px">¿Arrancamos, Fede y Mili?</h2>
+      <p class="lead" style="margin-top: 12px">Si les cierra, respóndanme por WhatsApp y coordinamos la activación. Cualquier duda la vemos juntos.</p>
       <div class="contact">
         <a class="btn" href="https://wa.me/5493541600329?text=Hola%2C%20le%C3%AD%20la%20propuesta%20del%20sistema%20para%20Margarita%20Polirrubro." target="_blank" rel="noopener">Responder por WhatsApp</a>
         <div class="num"><span>WhatsApp</span><strong>3541 600329</strong></div>
@@ -338,7 +384,7 @@ footer { padding-block: 22px; font-size: 13px; color: var(--muted); }
 </main>
 
 <footer>
-  <div class="wrap">Propuesta válida por 15 días desde el 30/10/2026.</div>
+  <div class="wrap">Propuesta válida por 15 días desde el 10/12/2026.</div>
 </footer>
 </body>
 </html>
