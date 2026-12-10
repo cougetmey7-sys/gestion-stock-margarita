@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { query, withTransaction } from '../db/pool.js';
-import { computeDocTotals, emptyToNull, httpError, money, nextNumber, qty } from '../lib/helpers.js';
+import { computeDocTotals, emptyToNull, httpError, money, nextNumber, qty, storeToday } from '../lib/helpers.js';
 import { confirmSaleStock, deleteSaleRecord, refreshSalePaid, reverseSaleStock } from '../lib/stock.js';
 
 const router = Router();
@@ -128,7 +128,7 @@ router.post('/:id/payments', async (req, res, next) => {
           sale.id,
           amount,
           req.body?.method || 'cash',
-          req.body?.paidAt || new Date().toISOString().slice(0, 10),
+          req.body?.paidAt || storeToday(),
           emptyToNull(req.body?.notes),
           req.user?.id || null,
         ]
@@ -177,7 +177,7 @@ async function saveSale(client, id, body, userId) {
     [
       number,
       body.customerId || null,
-      body.issuedAt || new Date().toISOString().slice(0, 10),
+      body.issuedAt || storeToday(),
       emptyToNull(body.notes),
       totals.subtotal,
       totals.tax,
@@ -231,7 +231,9 @@ async function loadSale(id) {
     [id]
   );
   const payments = await query('SELECT * FROM payments WHERE sale_id = $1 ORDER BY paid_at, id', [id]);
-  return { ...result.rows[0], items: items.rows, payments: payments.rows };
+  // El costo de cada línea no se manda: la pantalla de ventas no lo usa y los empleados no deben verlo.
+  const lines = items.rows.map(({ cost_price: _cost, ...item }) => item);
+  return { ...result.rows[0], items: lines, payments: payments.rows };
 }
 
 export default router;

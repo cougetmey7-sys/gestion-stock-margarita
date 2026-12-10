@@ -5,7 +5,10 @@ import { query } from '../db/pool.js';
 const SESSION_DAYS = 14;
 
 export async function login(username, password) {
-  const result = await query('SELECT * FROM users WHERE username = $1', [username]);
+  const result = await query(
+    'SELECT * FROM users WHERE lower(username) = lower($1) ORDER BY (username = $1) DESC LIMIT 1',
+    [String(username).trim()]
+  );
   const user = result.rows[0];
   if (!user) {
     const err = new Error('Usuario o contraseña inválidos');
@@ -71,6 +74,29 @@ export async function requireAuth(req, res, next) {
   } catch (err) {
     next(err);
   }
+}
+
+export function isEmployee(user) {
+  return user?.role === 'employee';
+}
+
+// Bloquea a los empleados: solo el dueño (y soporte) ve gastos, compras, cuentas, reportes, etc.
+export function requireAdmin(req, res, next) {
+  if (isEmployee(req.user)) {
+    return res.status(403).json({ error: 'No tenés permiso para esta sección' });
+  }
+  next();
+}
+
+// Empleados: solo pueden consultar (GET). Lo demás queda para el dueño.
+export function readOnlyForEmployees(req, res, next) {
+  if (req.method === 'GET') return next();
+  return requireAdmin(req, res, next);
+}
+
+// Solo para el dueño cuando se cumple la condición (por ejemplo, borrar).
+export function adminFor(test) {
+  return (req, res, next) => (test(req) ? requireAdmin(req, res, next) : next());
 }
 
 export function readToken(req) {

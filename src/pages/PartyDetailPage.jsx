@@ -6,6 +6,8 @@ import PartyForm, { toPartyForm } from '../components/PartyForm';
 import StatusBadge from '../components/StatusBadge';
 import { METHODS, money, ymd } from '../format';
 import { useStore } from '../store';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 const COPY = {
   customers: {
@@ -39,6 +41,8 @@ export default function PartyDetailPage({ kind }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { currency } = useStore();
+  const { user } = useAuth();
+  const staff = isEmployee(user);
   const [party, setParty] = useState(null);
   const [editing, setEditing] = useState(false);
   const [removing, setRemoving] = useState(false);
@@ -67,15 +71,19 @@ export default function PartyDetailPage({ kind }) {
             {party.tax_id || 'Sin CUIT'} · {party.phone || 'Sin teléfono'}
           </div>
         </div>
-        <Link className="pill-btn inline-flex items-center" to={`${meta.account}/${party.id}`}>
-          Cuenta corriente
-        </Link>
+        {!staff && (
+          <Link className="pill-btn inline-flex items-center" to={`${meta.account}/${party.id}`}>
+            Cuenta corriente
+          </Link>
+        )}
         <button className="pill-btn" onClick={() => setEditing(true)}>
           Editar
         </button>
-        <button className="pill-btn danger" onClick={() => setRemoving(true)}>
-          Borrar
-        </button>
+        {!staff && (
+          <button className="pill-btn danger" onClick={() => setRemoving(true)}>
+            Borrar
+          </button>
+        )}
       </div>
       <div className="mb-6 kpi-card max-w-xs">
         <div className="kpi-label">Saldo</div>

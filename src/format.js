@@ -44,6 +44,10 @@ export const MOVEMENT_KINDS = {
   import: 'Importación',
 };
 
-export function today() {
-  return new Date().toISOString().slice(0, 10);
+export const STORE_TIMEZONE = 'America/Argentina/Buenos_Aires';
+
+// Fecha de hoy en hora Argentina (YYYY-MM-DD). toISOString() da la fecha en UTC,
+// que en Argentina pasa al día siguiente a las 21 hs.
+export function today(timeZone = STORE_TIMEZONE) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date());
 }

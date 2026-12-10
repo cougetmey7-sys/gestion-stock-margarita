@@ -24,6 +24,15 @@ El staff entra con usuario y contraseña. El comercio queda operativo con produc
 
 Zona horaria por defecto: `America/Argentina/Buenos_Aires`. Moneda: `ARS`.
 
+## Usuarios
+
+| Rol | Qué ve |
+|-----|--------|
+| **Dueño** (`admin`) | Todo el sistema |
+| **Empleado** | Productos (sin costo y sin editar), clientes, ventas (carga, confirma, cobra e imprime; no anula ni borra) y su propia contraseña. No ve Inicio, compras, proveedores, cuentas corrientes, pagos, gastos fijos, precios, CSV ni la configuración del comercio. |
+
+El dueño crea los usuarios de empleados en **Configuración → Usuarios de empleados**.
+
 ## Stack
 
 | Capa | Tecnología |

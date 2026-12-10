@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { query, withTransaction } from '../db/pool.js';
-import { computeDocTotals, emptyToNull, httpError, money, nextNumber, qty } from '../lib/helpers.js';
+import { computeDocTotals, emptyToNull, httpError, money, nextNumber, qty, storeToday } from '../lib/helpers.js';
 import { confirmPurchaseStock, deletePurchaseRecord, refreshPurchasePaid, reversePurchaseStock } from '../lib/stock.js';
 import { listAttachments, pullAttachments } from '../lib/attachments.js';
 import { removeStoredFile } from '../lib/storage.js';
@@ -137,7 +137,7 @@ router.post('/:id/payments', async (req, res, next) => {
           purchase.id,
           amount,
           req.body?.method || 'cash',
-          req.body?.paidAt || new Date().toISOString().slice(0, 10),
+          req.body?.paidAt || storeToday(),
           emptyToNull(req.body?.notes),
           req.user?.id || null,
         ]
@@ -186,7 +186,7 @@ async function savePurchase(client, id, body, userId) {
     [
       number,
       body.supplierId || null,
-      body.issuedAt || new Date().toISOString().slice(0, 10),
+      body.issuedAt || storeToday(),
       emptyToNull(body.notes),
       totals.subtotal,
       totals.tax,

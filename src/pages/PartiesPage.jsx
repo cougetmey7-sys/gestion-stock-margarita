@@ -5,6 +5,8 @@ import ConfirmDangerModal from '../components/ConfirmDangerModal';
 import PartyForm, { emptyParty, toPartyForm } from '../components/PartyForm';
 import { money } from '../format';
 import { useStore } from '../store';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 const COPY = {
   customers: {
@@ -30,6 +32,8 @@ const COPY = {
 export default function PartiesPage({ kind }) {
   const meta = COPY[kind];
   const { currency } = useStore();
+  const { user } = useAuth();
+  const staff = isEmployee(user);
   const [rows, setRows] = useState([]);
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState(null);
@@ -92,9 +96,11 @@ export default function PartiesPage({ kind }) {
                     <button className="pill-btn" onClick={() => setEditing(toPartyForm(row))}>
                       Editar
                     </button>
-                    <button className="pill-btn danger" onClick={() => setRemoving(row)}>
-                      Borrar
-                    </button>
+                    {!staff && (
+                      <button className="pill-btn danger" onClick={() => setRemoving(row)}>
+                        Borrar
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>

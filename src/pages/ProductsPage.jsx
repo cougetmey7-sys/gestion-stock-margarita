@@ -6,9 +6,13 @@ import ProductForm, { emptyProduct, toProductForm } from '../components/ProductF
 import StockAdjustModal from '../components/StockAdjustModal';
 import { money, qty } from '../format';
 import { useStore } from '../store';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 export default function ProductsPage() {
   const { currency } = useStore();
+  const { user } = useAuth();
+  const staff = isEmployee(user);
   const [params, setParams] = useSearchParams();
   const [rows, setRows] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -70,10 +74,13 @@ export default function ProductsPage() {
             </option>
           ))}
         </select>
-        <button className="pill-btn primary" onClick={() => setEditing(emptyProduct())}>
-          Nuevo producto
-        </button>
+        {!staff && (
+          <button className="pill-btn primary" onClick={() => setEditing(emptyProduct())}>
+            Nuevo producto
+          </button>
+        )}
       </div>
+      {!staff && (
       <form
         className="mb-4 flex flex-wrap gap-2"
         onSubmit={async (ev) => {
@@ -94,6 +101,7 @@ export default function ProductsPage() {
           Agregar categoría
         </button>
       </form>
+      )}
       {error && <div className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       <div className="overflow-x-auto rounded-xl border border-[#dadce0]">
         <table className="data-table">
@@ -102,9 +110,9 @@ export default function ProductsPage() {
               <th>Producto</th>
               <th>Categoría</th>
               <th>Stock</th>
-              <th>Costo</th>
+              {!staff && <th>Costo</th>}
               <th>Precio</th>
-              <th />
+              {!staff && <th />}
             </tr>
           </thead>
           <tbody>
@@ -120,8 +128,9 @@ export default function ProductsPage() {
                 <td>
                   {qty(row.stock_qty)} {row.unit}
                 </td>
-                <td>{money(row.cost_price, currency)}</td>
+                {!staff && <td>{money(row.cost_price, currency)}</td>}
                 <td>{money(row.sale_price, currency)}</td>
+                {!staff && (
                 <td className="text-right">
                   <div className="flex flex-wrap justify-end gap-2">
                     <button className="pill-btn" onClick={() => setAdjusting(row)}>
@@ -135,11 +144,12 @@ export default function ProductsPage() {
                     </button>
                   </div>
                 </td>
+                )}
               </tr>
             ))}
             {!rows.length && (
               <tr>
-                <td className="py-8 text-center text-[#70757a]" colSpan={6}>
+                <td className="py-8 text-center text-[#70757a]" colSpan={staff ? 4 : 6}>
                   No hay productos con esos filtros.
                 </td>
               </tr>

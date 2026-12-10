@@ -6,6 +6,8 @@ import StatusBadge from '../components/StatusBadge';
 import { money, ymd } from '../format';
 import { printApiDocument } from '../lib/ticket';
 import { useStore } from '../store';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 const COPY = {
   sales: {
@@ -38,6 +40,8 @@ export default function DocumentsPage({ kind }) {
   const meta = COPY[kind];
   const navigate = useNavigate();
   const { currency, settings } = useStore();
+  const { user } = useAuth();
+  const staff = isEmployee(user);
   const [rows, setRows] = useState([]);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('');
@@ -161,17 +165,19 @@ export default function DocumentsPage({ kind }) {
                     >
                       {printingId === row.id ? 'Imprimiendo…' : 'Imprimir'}
                     </button>
-                    <button
-                      className="pill-btn danger"
-                      type="button"
-                      onClick={(ev) => {
-                        ev.preventDefault();
-                        ev.stopPropagation();
-                        setRemoving(row);
-                      }}
-                    >
-                      Borrar
-                    </button>
+                    {!staff && (
+                      <button
+                        className="pill-btn danger"
+                        type="button"
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          ev.stopPropagation();
+                          setRemoving(row);
+                        }}
+                      >
+                        Borrar
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { api } from '../api';
 import ConfirmDangerModal from '../components/ConfirmDangerModal';
 import PaymentModal from '../components/PaymentModal';
-import { METHODS, money } from '../format';
+import { METHODS, money, today } from '../format';
 import { useStore } from '../store';
 
 export const FREQUENCIES = {
@@ -357,7 +357,7 @@ function ExpenseForm({ expense, onClose, onSave }) {
     amount: expense.amount ?? '',
     frequency: expense.frequency || 'monthly',
     dueDay: expense.due_day || 10,
-    startMonth: (expense.start_month || new Date().toISOString()).slice(0, 7),
+    startMonth: (expense.start_month || today()).slice(0, 7),
     notes: expense.notes || '',
     active: expense.active ?? true,
   });

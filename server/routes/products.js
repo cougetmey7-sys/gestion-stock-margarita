@@ -4,8 +4,16 @@ import { emptyToNull, httpError, money, qty } from '../lib/helpers.js';
 import { applyStock } from '../lib/stock.js';
 import { listAttachments, pullAttachments } from '../lib/attachments.js';
 import { removeStoredFile } from '../lib/storage.js';
+import { isEmployee } from '../middleware/auth.js';
 
 const router = Router();
+
+// Los empleados no ven el costo de los productos.
+function forUser(req, row) {
+  if (!isEmployee(req.user)) return row;
+  const { cost_price: _cost, ...rest } = row;
+  return rest;
+}
 
 const PRODUCT_SELECT = `
   SELECT p.*, c.name AS category_name,
@@ -66,7 +74,7 @@ router.get('/', async (req, res, next) => {
     }
     const sql = `${PRODUCT_SELECT} ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY p.name`;
     const result = await query(sql, params);
-    res.json({ data: result.rows });
+    res.json({ data: result.rows.map((row) => forUser(req, row)) });
   } catch (err) {
     next(err);
   }
@@ -81,7 +89,8 @@ router.get('/:id', async (req, res, next) => {
       [req.params.id]
     );
     const attachments = await listAttachments('product', req.params.id);
-    res.json({ data: { ...result.rows[0], movements: movements.rows, attachments } });
+    const moves = isEmployee(req.user) ? movements.rows.map(({ unit_cost: _cost, ...row }) => row) : movements.rows;
+    res.json({ data: { ...forUser(req, result.rows[0]), movements: moves, attachments } });
   } catch (err) {
     next(err);
   }

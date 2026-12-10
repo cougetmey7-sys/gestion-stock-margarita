@@ -68,6 +68,8 @@ export const api = {
   logout: () => request('/api/auth/logout', { method: 'POST', body: {} }),
   changePassword: (body) => request('/api/auth/password', { method: 'POST', body }),
   users: () => request('/api/auth/users'),
+  createUser: (body) => request('/api/auth/users', { method: 'POST', body }),
+  deleteUser: (id) => request(`/api/auth/users/${id}`, { method: 'DELETE' }),
   resetUserPassword: (id, newPassword) =>
     request(`/api/auth/users/${id}/password`, { method: 'POST', body: { newPassword } }),
   settings: () => request('/api/settings'),

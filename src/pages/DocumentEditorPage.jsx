@@ -8,6 +8,8 @@ import StatusBadge from '../components/StatusBadge';
 import { METHODS, money, qty, today, ymd } from '../format';
 import { printTicket } from '../lib/ticket';
 import { useStore } from '../store';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 const COPY = {
   sales: {
@@ -53,6 +55,8 @@ export default function DocumentEditorPage({ kind }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { currency, settings } = useStore();
+  const { user } = useAuth();
+  const staff = isEmployee(user);
   const [doc, setDoc] = useState(null);
   const [parties, setParties] = useState([]);
   const [products, setProducts] = useState([]);
@@ -399,7 +403,7 @@ export default function DocumentEditorPage({ kind }) {
               Registrar pago
             </button>
           )}
-          {doc && doc.status !== 'cancelled' && (
+          {doc && !staff && doc.status !== 'cancelled' && (
             <button
               className="pill-btn"
               disabled={busy}
@@ -419,7 +423,7 @@ export default function DocumentEditorPage({ kind }) {
               Anular
             </button>
           )}
-          {doc && (
+          {doc && !staff && (
             <button className="pill-btn danger" disabled={busy} onClick={() => setRemoving(true)}>
               Borrar
             </button>

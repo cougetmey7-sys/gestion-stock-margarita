@@ -1,4 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 const SECTIONS = [
   { test: (path) => path === '/', to: '/', label: 'Inicio', end: true },
@@ -19,8 +21,10 @@ const SECTIONS = [
 
 export default function Sitemap() {
   const { pathname } = useLocation();
+  const { user } = useAuth();
   const section = SECTIONS.find((item) => item.test(pathname)) || SECTIONS[0];
-  const crumbs = section.to === '/' ? [SECTIONS[0]] : [SECTIONS[0], section];
+  // Los empleados no tienen Inicio (ahí están los totales del negocio).
+  const crumbs = isEmployee(user) ? [section] : section.to === '/' ? [SECTIONS[0]] : [SECTIONS[0], section];
 
   return (
     <nav className="sitemap" aria-label="Sitio">

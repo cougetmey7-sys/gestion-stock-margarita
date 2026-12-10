@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { query, withTransaction } from '../db/pool.js';
-import { emptyToNull, httpError, money } from '../lib/helpers.js';
+import { emptyToNull, httpError, money, storeToday } from '../lib/helpers.js';
 import { refreshPurchasePaid, refreshSalePaid } from '../lib/stock.js';
 
 // Cuenta corriente: el debe son los comprobantes confirmados y el haber, los pagos imputados a ellos.
@@ -210,7 +210,7 @@ async function payOnAccount(client, k, partyId, body = {}, userId) {
   const receiptNumber = `${k.receiptPrefix}-${String(n).padStart(5, '0')}`;
 
   const method = body.method || 'cash';
-  const paidAt = body.paidAt || new Date().toISOString().slice(0, 10);
+  const paidAt = body.paidAt || storeToday();
   const notes = emptyToNull(body.notes);
   let left = amount;
   const applied = [];

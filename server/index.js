@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 import express from 'express';
 import cors from 'cors';
 import { assertRuntimeConfig, config } from './config.js';
-import { requireAuth, userFromToken, readToken } from './middleware/auth.js';
+import { adminFor, readOnlyForEmployees, requireAdmin, requireAuth, userFromToken, readToken } from './middleware/auth.js';
 import authRouter from './routes/auth.js';
 import settingsRouter from './routes/settings.js';
 import dashboardRouter from './routes/dashboard.js';
@@ -56,23 +56,29 @@ app.use('/api/auth', async (req, res, next) => {
   if (user) req.user = user;
   next();
 }, authRouter);
-app.use('/api/settings', requireAuth, settingsRouter);
-app.use('/api/dashboard', requireAuth, dashboardRouter);
-app.use('/api/products', requireAuth, productsRouter);
-app.use('/api/customers', requireAuth, partyRouter('customers'));
-app.use('/api/suppliers', requireAuth, partyRouter('suppliers'));
-app.use('/api/accounts/customers', requireAuth, accountRouter('customers'));
-app.use('/api/accounts/suppliers', requireAuth, accountRouter('suppliers'));
-app.use('/api/expenses', requireAuth, expensesRouter);
-app.use('/api/sales', requireAuth, salesRouter);
-app.use('/api/purchases', requireAuth, purchasesRouter);
-app.use('/api/payments', requireAuth, paymentsRouter);
-app.use('/api/prices', requireAuth, pricesRouter);
-app.use('/api/movements', requireAuth, movementsRouter);
-app.use('/api/io', requireAuth, ioRouter);
+app.use('/api/settings', requireAuth, readOnlyForEmployees, settingsRouter);
+app.use('/api/dashboard', requireAuth, requireAdmin, dashboardRouter);
+app.use('/api/products', requireAuth, readOnlyForEmployees, productsRouter);
+app.use('/api/customers', requireAuth, adminFor((req) => req.method === 'DELETE'), partyRouter('customers'));
+app.use('/api/suppliers', requireAuth, requireAdmin, partyRouter('suppliers'));
+app.use('/api/accounts/customers', requireAuth, requireAdmin, accountRouter('customers'));
+app.use('/api/accounts/suppliers', requireAuth, requireAdmin, accountRouter('suppliers'));
+app.use('/api/expenses', requireAuth, requireAdmin, expensesRouter);
+// Empleados: cargan, confirman, cobran e imprimen ventas, pero no las anulan ni las borran.
+app.use(
+  '/api/sales',
+  requireAuth,
+  adminFor((req) => req.method === 'DELETE' || /\/cancel\/?$/.test(req.path)),
+  salesRouter
+);
+app.use('/api/purchases', requireAuth, requireAdmin, purchasesRouter);
+app.use('/api/payments', requireAuth, requireAdmin, paymentsRouter);
+app.use('/api/prices', requireAuth, requireAdmin, pricesRouter);
+app.use('/api/movements', requireAuth, requireAdmin, movementsRouter);
+app.use('/api/io', requireAuth, requireAdmin, ioRouter);
 app.use('/api/attachments', (req, res, next) => {
   if (req.method === 'GET') return next();
-  return requireAuth(req, res, next);
+  return requireAuth(req, res, (err) => (err ? next(err) : requireAdmin(req, res, next)));
 }, attachmentsRouter);
 
 app.use('/api', (_req, res) => {

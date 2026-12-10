@@ -18,6 +18,9 @@ export function getPool() {
       connectionString: config.databaseUrl,
       max: 10,
       ssl: local ? false : { rejectUnauthorized: false },
+      // CURRENT_DATE, date_trunc y los filtros por fecha usan la hora del comercio, no UTC
+      // (si no, el día cambia a las 21 hs de Argentina).
+      options: `-c TimeZone=${config.storeTimezone}`,
     });
   }
   return pool;

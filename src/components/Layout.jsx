@@ -25,22 +25,23 @@ import PoweredBy from './PoweredBy';
 import { BRAND } from '../brand';
 import { useLicense } from '../license';
 import Sitemap from './Sitemap';
+import { isEmployee } from '../roles';
 
 export const NAV = [
   { to: '/', label: 'Inicio', icon: LayoutDashboard, end: true },
-  { to: '/productos', label: 'Productos', icon: Boxes },
+  { to: '/productos', label: 'Productos', icon: Boxes, employee: true },
   { to: '/movimientos', label: 'Movimientos', icon: History },
-  { to: '/clientes', label: 'Clientes', icon: Users },
+  { to: '/clientes', label: 'Clientes', icon: Users, employee: true },
   { to: '/proveedores', label: 'Proveedores', icon: Truck },
   { to: '/cuenta-clientes', label: 'Cta. cte. clientes', icon: HandCoins },
   { to: '/cuenta-proveedores', label: 'Cta. cte. proveedores', icon: NotebookTabs },
-  { to: '/ventas', label: 'Ventas', icon: ShoppingCart },
+  { to: '/ventas', label: 'Ventas', icon: ShoppingCart, employee: true },
   { to: '/compras', label: 'Compras', icon: PackagePlus },
   { to: '/pagos', label: 'Pagos', icon: Wallet },
   { to: '/gastos-fijos', label: 'Gastos fijos', icon: CalendarClock },
   { to: '/precios', label: 'Precios', icon: Percent },
   { to: '/importar', label: 'CSV / Excel', icon: FileSpreadsheet },
-  { to: '/configuracion', label: 'Configuración', icon: Settings },
+  { to: '/configuracion', label: 'Configuración', icon: Settings, employee: true },
 ];
 
 export default function Layout() {
@@ -110,9 +111,11 @@ export default function Layout() {
 }
 
 function Nav({ onPick }) {
+  const { user } = useAuth();
+  const items = isEmployee(user) ? NAV.filter((item) => item.employee) : NAV;
   return (
     <nav>
-      {NAV.map((item) => (
+      {items.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}

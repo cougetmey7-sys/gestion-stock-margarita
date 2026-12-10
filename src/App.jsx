@@ -18,6 +18,7 @@ import SettingsPage from './pages/SettingsPage';
 import AccountsPage from './pages/AccountsPage';
 import AccountStatementPage from './pages/AccountStatementPage';
 import ExpensesPage from './pages/ExpensesPage';
+import { isEmployee } from './roles';
 
 export default function App() {
   return (
@@ -33,32 +34,39 @@ export default function App() {
           </RequireAuth>
         }
       >
-        <Route index element={<DashboardPage />} />
+        <Route index element={<AdminOnly><DashboardPage /></AdminOnly>} />
         <Route path="productos" element={<ProductsPage />} />
         <Route path="productos/:id" element={<ProductDetailPage />} />
-        <Route path="movimientos" element={<MovementsPage />} />
+        <Route path="movimientos" element={<AdminOnly><MovementsPage /></AdminOnly>} />
         <Route path="clientes" element={<PartiesPage kind="customers" />} />
         <Route path="clientes/:id" element={<PartyDetailPage kind="customers" />} />
-        <Route path="proveedores" element={<PartiesPage kind="suppliers" />} />
-        <Route path="proveedores/:id" element={<PartyDetailPage kind="suppliers" />} />
-        <Route path="cuenta-clientes" element={<AccountsPage kind="customers" />} />
-        <Route path="cuenta-clientes/:id" element={<AccountStatementPage kind="customers" />} />
-        <Route path="cuenta-proveedores" element={<AccountsPage kind="suppliers" />} />
-        <Route path="cuenta-proveedores/:id" element={<AccountStatementPage kind="suppliers" />} />
+        <Route path="proveedores" element={<AdminOnly><PartiesPage kind="suppliers" /></AdminOnly>} />
+        <Route path="proveedores/:id" element={<AdminOnly><PartyDetailPage kind="suppliers" /></AdminOnly>} />
+        <Route path="cuenta-clientes" element={<AdminOnly><AccountsPage kind="customers" /></AdminOnly>} />
+        <Route path="cuenta-clientes/:id" element={<AdminOnly><AccountStatementPage kind="customers" /></AdminOnly>} />
+        <Route path="cuenta-proveedores" element={<AdminOnly><AccountsPage kind="suppliers" /></AdminOnly>} />
+        <Route path="cuenta-proveedores/:id" element={<AdminOnly><AccountStatementPage kind="suppliers" /></AdminOnly>} />
         <Route path="ventas" element={<DocumentsPage kind="sales" />} />
         <Route path="ventas/nueva" element={<DocumentEditorPage kind="sales" />} />
         <Route path="ventas/:id" element={<DocumentEditorPage kind="sales" />} />
-        <Route path="compras" element={<DocumentsPage kind="purchases" />} />
-        <Route path="compras/nueva" element={<DocumentEditorPage kind="purchases" />} />
-        <Route path="compras/:id" element={<DocumentEditorPage kind="purchases" />} />
-        <Route path="gastos-fijos" element={<ExpensesPage />} />
-        <Route path="pagos" element={<PaymentsPage />} />
-        <Route path="precios" element={<PricesPage />} />
-        <Route path="importar" element={<ImportExportPage />} />
+        <Route path="compras" element={<AdminOnly><DocumentsPage kind="purchases" /></AdminOnly>} />
+        <Route path="compras/nueva" element={<AdminOnly><DocumentEditorPage kind="purchases" /></AdminOnly>} />
+        <Route path="compras/:id" element={<AdminOnly><DocumentEditorPage kind="purchases" /></AdminOnly>} />
+        <Route path="gastos-fijos" element={<AdminOnly><ExpensesPage /></AdminOnly>} />
+        <Route path="pagos" element={<AdminOnly><PaymentsPage /></AdminOnly>} />
+        <Route path="precios" element={<AdminOnly><PricesPage /></AdminOnly>} />
+        <Route path="importar" element={<AdminOnly><ImportExportPage /></AdminOnly>} />
         <Route path="configuracion" element={<SettingsPage />} />
       </Route>
     </Routes>
   );
+}
+
+// Pantallas solo para el dueño. Un empleado que entra (o tiene un link guardado) va a Ventas.
+function AdminOnly({ children }) {
+  const { user } = useAuth();
+  if (isEmployee(user)) return <Navigate to="/ventas" replace />;
+  return children;
 }
 
 function RequireAuth({ children }) {

@@ -1,3 +1,11 @@
+import { config } from '../config.js';
+
+// Fecha de hoy en la zona horaria del comercio (YYYY-MM-DD). No usar toISOString():
+// eso da la fecha en UTC y en Argentina cambia de día a las 21 hs.
+export function storeToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: config.storeTimezone }).format(new Date());
+}
+
 export function emptyToNull(value) {
   const text = String(value ?? '').trim();
   return text || null;

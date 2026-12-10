@@ -1,12 +1,9 @@
-import { config } from '../config.js';
 import { query } from '../db/pool.js';
+import { storeToday } from './helpers.js';
 
 export const FREQUENCY_MONTHS = { monthly: 1, bimonthly: 2, quarterly: 3, yearly: 12 };
 
-// Fecha de hoy en la zona horaria del comercio (YYYY-MM-DD).
-export function storeToday() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: config.storeTimezone }).format(new Date());
-}
+export { storeToday };
 
 function pad(n) {
   return String(n).padStart(2, '0');

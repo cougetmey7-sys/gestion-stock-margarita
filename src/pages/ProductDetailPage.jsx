@@ -4,13 +4,17 @@ import { api } from '../api';
 import ConfirmDangerModal from '../components/ConfirmDangerModal';
 import ProductForm, { toProductForm } from '../components/ProductForm';
 import StockAdjustModal from '../components/StockAdjustModal';
-import { MOVEMENT_KINDS, money, qty, ymd } from '../format';
+import { MOVEMENT_KINDS, money, qty, ymdt } from '../format';
 import { useStore } from '../store';
+import { useAuth } from '../auth';
+import { isEmployee } from '../roles';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { currency } = useStore();
+  const { user } = useAuth();
+  const staff = isEmployee(user);
   const [product, setProduct] = useState(null);
   const [categories, setCategories] = useState([]);
   const [editing, setEditing] = useState(false);
@@ -42,15 +46,19 @@ export default function ProductDetailPage() {
             {product.sku} · {product.category_name || 'Sin categoría'}
           </div>
         </div>
-        <button className="pill-btn" onClick={() => setAdjusting(true)}>
-          Ajustar stock
-        </button>
-        <button className="pill-btn" onClick={() => setEditing(true)}>
-          Editar
-        </button>
-        <button className="pill-btn danger" onClick={() => setRemoving(true)}>
-          Borrar
-        </button>
+        {!staff && (
+          <>
+            <button className="pill-btn" onClick={() => setAdjusting(true)}>
+              Ajustar stock
+            </button>
+            <button className="pill-btn" onClick={() => setEditing(true)}>
+              Editar
+            </button>
+            <button className="pill-btn danger" onClick={() => setRemoving(true)}>
+              Borrar
+            </button>
+          </>
+        )}
       </div>
       {error && <div className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -60,10 +68,12 @@ export default function ProductDetailPage() {
             {qty(product.stock_qty)} {product.unit}
           </div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Costo</div>
-          <div className="kpi-value">{money(product.cost_price, currency)}</div>
-        </div>
+        {!staff && (
+          <div className="kpi-card">
+            <div className="kpi-label">Costo</div>
+            <div className="kpi-value">{money(product.cost_price, currency)}</div>
+          </div>
+        )}
         <div className="kpi-card">
           <div className="kpi-label">Precio</div>
           <div className="kpi-value">{money(product.sale_price, currency)}</div>
@@ -71,9 +81,11 @@ export default function ProductDetailPage() {
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <h2 className="mr-auto text-lg font-medium">Historial de stock</h2>
-        <Link className="text-sm text-[#8a5a00]" to={`/movimientos?productId=${product.id}`}>
-          Ver todos los movimientos
-        </Link>
+        {!staff && (
+          <Link className="text-sm text-[#8a5a00]" to={`/movimientos?productId=${product.id}`}>
+            Ver todos los movimientos
+          </Link>
+        )}
       </div>
       <div className="overflow-x-auto rounded-xl border border-[#dadce0]">
         <table className="data-table">
@@ -88,7 +100,7 @@ export default function ProductDetailPage() {
           <tbody>
             {(product.movements || []).map((row) => (
               <tr key={row.id}>
-                <td>{ymd(row.created_at)}</td>
+                <td className="whitespace-nowrap">{ymdt(row.created_at)}</td>
                 <td>{MOVEMENT_KINDS[row.kind] || row.kind}</td>
                 <td className={Number(row.qty) < 0 ? 'text-[#c5221f]' : 'text-[#137333]'}>
                   {qty(row.qty)}
