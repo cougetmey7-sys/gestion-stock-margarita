@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Opciones de pago del sistema · Margarita Polirrubro</title>
+<style>
+@page { size: A4; margin: 14mm 14mm 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "DejaVu Sans", system-ui, sans-serif; color: #1c1c1c; font-size: 11.5px; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+b, strong { font-weight: 700; }
+.head { display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center; padding-bottom: 10px; border-bottom: 4px solid #f5c518; }
+.head img { width: 58px; height: 58px; border-radius: 50%; }
+.head h1 { margin: 0; font-size: 24px; line-height: 1.1; }
+.head .sub { color: #5f6368; font-size: 12px; margin-top: 3px; }
+.brand { text-align: right; }
+.brand .vi { font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+.brand .vi span { color: #f26b1d; }
+.brand .who { font-size: 11px; color: #5f6368; }
+
+.intro { margin-top: 14px; background: #fdf3c8; border-radius: 8px; padding: 11px 14px; display: grid; gap: 5px; font-size: 12.5px; }
+
+.summary { margin-top: 12px; width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.summary caption { text-align: left; font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+.summary th, .summary td { border: 1px solid #dadce0; padding: 5px 8px; text-align: left; }
+.summary thead th { background: #f1f3f4; }
+.summary td.n { text-align: right; white-space: nowrap; }
+
+.opt { margin-top: 12px; border: 1.3px solid #1c1c1c; border-radius: 9px; display: grid; grid-template-columns: 1fr 175px; break-inside: avoid; }
+.opt .main { padding: 10px 14px 10px; }
+.opt .notes { border-left: 1.3px dashed #9aa0a6; padding: 10px 12px; font-size: 10px; color: #70757a; letter-spacing: .04em; }
+.opt .notes i { display: block; border-bottom: 1px solid #9aa0a6; height: 22px; }
+.title { display: flex; align-items: center; gap: 8px; }
+.num { width: 22px; height: 22px; border-radius: 50%; background: #f5c518; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.title h2 { margin: 0; font-size: 15px; }
+.check { margin-left: auto; font-size: 11.5px; display: flex; align-items: center; gap: 5px; }
+.check::before { content: ""; width: 12px; height: 12px; border: 1.3px solid #1c1c1c; border-radius: 2px; }
+.price { margin: 6px 0 5px; font-size: 16px; font-weight: 700; }
+.price span { font-size: 11px; font-weight: 400; color: #5f6368; }
+table.t { width: 100%; border-collapse: collapse; font-size: 11px; }
+.t th, .t td { border: 1px solid #dadce0; padding: 3px 7px; }
+.t th { background: #f1f3f4; text-align: left; }
+.t td.n, .t th.n { text-align: right; white-space: nowrap; }
+.t td.tot { font-weight: 700; }
+.opt ul { margin: 6px 0 0; padding-left: 16px; }
+.good { color: #137333; font-weight: 700; }
+
+h3 { margin: 18px 0 6px; font-size: 14px; padding-left: 9px; border-left: 5px solid #f5c518; }
+p { margin: 0; }
+.box { background: #f5f5f5; border-radius: 8px; padding: 9px 14px; }
+.box ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; }
+.warn { margin-top: 10px; border: 1.5px dashed #6b4f00; border-radius: 8px; padding: 9px 14px; display: grid; gap: 4px; }
+.warn b { font-size: 12.5px; }
+
+.form { display: grid; gap: 11px; margin-top: 8px; }
+.row { display: flex; gap: 14px; align-items: flex-end; }
+.f { display: flex; gap: 6px; align-items: flex-end; flex: 1; white-space: nowrap; }
+.f i { flex: 1; border-bottom: 1px solid #5f6368; height: 15px; }
+.line { border-bottom: 1px solid #5f6368; height: 22px; }
+.muted { color: #70757a; font-size: 10.5px; }
+.sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; text-align: center; font-size: 11px; }
+.sign div { border-top: 1.3px solid #1c1c1c; padding-top: 4px; }
+.page2 { break-before: page; }
+footer { margin-top: 14px; text-align: center; font-size: 10px; color: #70757a; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <img src="../public/logo-margarita.png" alt="Margarita Polirrubro">
+  <div>
+    <h1>Opciones de pago del sistema</h1>
+    <div class="sub">Margarita Polirrubro · Propuesta para Fede y Mili · Diciembre 2026</div>
+  </div>
+  <div class="brand"><div class="vi">VISUAL <span>IMPACTO</span></div><div class="who">Maira Couget</div></div>
+</header>
+
+<div class="intro">
+  <p>Fede y Mili: les preparé 3 formas de seguir pagando el sistema para que las vean con tiempo, las comparen y elijan la que mejor les quede. <b>En ninguna se pagan más de USD 100 por mes</b> y en todas el sistema sigue funcionando con soporte.</p>
+  <p><b>Situación actual:</b> quedan <b>USD 910</b> para terminar de pagar el sistema (7 cuotas de USD 130), más el abono mensual bonificado de <b>USD 50</b>. Hoy se pagan <b>USD 180 por mes</b>.</p>
+</div>
+
+<table class="summary">
+  <caption>Las 3 opciones de un vistazo</caption>
+  <thead><tr><th>Opción</th><th>Pago por mes</th><th>Abono mientras se paga el sistema</th><th>El sistema queda pago en</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 · Cuota fija</b></td><td>USD 100 siempre</td><td>Incluido (USD 50)</td><td>Junio 2028</td></tr>
+    <tr><td><b>2 · Primero el sistema</b></td><td>USD 100</td><td>No se paga</td><td><b>Septiembre 2027</b> (la más rápida)</td></tr>
+    <tr><td><b>3 · Arranque suave</b></td><td>USD 70 los 3 primeros meses, después USD 100</td><td>Incluido (USD 50)</td><td>Julio 2028</td></tr>
+  </tbody>
+</table>
+
+<div class="opt">
+  <div class="main">
+    <div class="title"><span class="num">1</span><h2>Cuota fija</h2><span class="check">La elegimos</span></div>
+    <div class="price">USD 100 por mes <span>· sistema + abono, todo incluido</span></div>
+    <table class="t">
+      <tr><th>Período</th><th class="n">Cuota sistema</th><th class="n">Abono</th><th class="n">Total por mes</th></tr>
+      <tr><td>Dic 2026 a may 2028 · 18 meses</td><td class="n">USD 50</td><td class="n">USD 50</td><td class="n tot">USD 100</td></tr>
+      <tr><td>Jun 2028 (último mes)</td><td class="n">USD 10</td><td class="n">USD 50</td><td class="n tot">USD 60</td></tr>
+    </table>
+    <ul><li>Siempre el mismo monto: fácil de prever todos los meses.</li></ul>
+  </div>
+  <div class="notes">ANOTACIONES<i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="opt">
+  <div class="main">
+    <div class="title"><span class="num">2</span><h2>Primero el sistema</h2><span class="check">La elegimos</span></div>
+    <div class="price">USD 100 por mes <span>· todo al sistema, sin abono mientras tanto</span></div>
+    <table class="t">
+      <tr><th>Período</th><th class="n">Cuota sistema</th><th class="n">Abono</th><th class="n">Total por mes</th></tr>
+      <tr><td>Dic 2026 a ago 2027 · 9 meses</td><td class="n">USD 100</td><td class="n">—</td><td class="n tot">USD 100</td></tr>
+      <tr><td>Sep 2027 (último mes)</td><td class="n">USD 10</td><td class="n">USD 50</td><td class="n tot">USD 60</td></tr>
+      <tr><td>Desde oct 2027</td><td class="n">—</td><td class="n">USD 100</td><td class="n">solo abono</td></tr>
+    </table>
+    <ul><li>El sistema queda pago en septiembre de 2027, <span class="good">9 meses antes</span>. Recién ahí empieza el abono.</li></ul>
+  </div>
+  <div class="notes">ANOTACIONES<i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="opt">
+  <div class="main">
+    <div class="title"><span class="num">3</span><h2>Arranque suave</h2><span class="check">La elegimos</span></div>
+    <div class="price">USD 70 → USD 100 <span>· 3 meses de alivio, todo incluido</span></div>
+    <table class="t">
+      <tr><th>Período</th><th class="n">Cuota sistema</th><th class="n">Abono</th><th class="n">Total por mes</th></tr>
+      <tr><td>Dic 2026, ene y feb 2027</td><td class="n">USD 20</td><td class="n">USD 50</td><td class="n tot">USD 70</td></tr>
+      <tr><td>Mar 2027 a jul 2028 · 17 meses</td><td class="n">USD 50</td><td class="n">USD 50</td><td class="n tot">USD 100</td></tr>
+    </table>
+    <ul><li>Más alivio al principio. El sistema queda pago en julio de 2028.</li></ul>
+  </div>
+  <div class="notes">ANOTACIONES<i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<section class="page2">
+  <h3>Bonus en cualquier opción: recomendaciones</h3>
+  <p>Por cada comercio que ustedes recomienden y contrate el sistema, <b>se descuenta una cuota completa</b> del plan elegido.</p>
+
+  <h3>¿Ninguna de las tres les sirve? Cuéntenme su propuesta</h3>
+  <p>Si ninguna les queda cómoda, quiero escucharlos. Cuéntenme cuánto pueden pagar por mes y desde cuándo, y lo analizo para buscar una opción que nos sirva a todos. La idea es que sigan usando el sistema y que sigamos trabajando juntos.</p>
+  <div class="form">
+    <div class="row"><div class="f">Monto que podemos pagar por mes: USD <i></i></div></div>
+    <div class="row"><div class="f">A partir de (mes): <i></i></div><div class="f">Día de pago de cada mes: <i></i></div></div>
+    <div class="row"><div class="f">Durante cuántos meses: <i></i></div><div class="f">Forma de pago: <i></i></div></div>
+    <div class="row"><div class="f">Comentarios: <i></i></div></div>
+    <div class="line"></div>
+  </div>
+  <p class="muted" style="margin-top: 6px">Les respondo con la propuesta analizada dentro de las 48 horas.</p>
+
+  <h3>Condiciones que se mantienen</h3>
+  <div class="box">
+    <ul>
+      <li>El abono queda en USD 50 hasta terminar de pagar el sistema. Después pasa a USD 100 por mes.</li>
+      <li>Los pagos vencen el día 10 de cada mes, en dólares o en pesos al tipo de cambio del Banco Nación del día de pago.</li>
+      <li>Si hay 2 meses de atraso, se suspende el acceso al sistema hasta regularizar.</li>
+      <li>El sistema no se puede dar de baja hasta terminar de pagarlo.</li>
+      <li>Las funciones nuevas que se quieran agregar se cotizan aparte.</li>
+      <li>La opción elegida se firma en un anexo al contrato.</li>
+    </ul>
+  </div>
+  <div class="warn">
+    <b>Importante: el sistema funciona solo con internet</b>
+    <span>Los datos se guardan en la nube, así que si se corta internet no se pueden cargar ventas hasta que vuelva. Para los cortes recomiendo compartir los datos del celular o tener un módem 4G de respaldo. Un modo para vender sin conexión se puede desarrollar más adelante, cotizado aparte.</span>
+  </div>
+
+  <h3>Cómo seguimos</h3>
+  <div class="box">
+    <ul>
+      <li>Lean las opciones con tiempo y marquen la que elijan (o completen su propuesta).</li>
+      <li>Avísenme por WhatsApp al <b>3541 600329</b> y coordinamos la firma del anexo.</li>
+    </ul>
+  </div>
+  <div class="form" style="margin-top: 12px">
+    <div class="row"><div class="f">Opción elegida: <i></i></div><div class="f">Fecha: <i></i></div></div>
+  </div>
+  <div class="sign">
+    <div>Maira Couget · Visual Impacto</div>
+    <div>Fede · Margarita Polirrubro</div>
+    <div>Mili · Margarita Polirrubro</div>
+  </div>
+  <footer>Visual Impacto · Propuesta válida hasta el 31/12/2026</footer>
+</section>
+</body>
+</html>
