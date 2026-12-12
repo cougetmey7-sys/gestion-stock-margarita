@@ -23,6 +23,9 @@ export const config = {
   supportContact: (process.env.SUPPORT_CONTACT || '').trim(),
   supportUser: (process.env.SUPPORT_USER || '').trim(),
   supportPassword: process.env.SUPPORT_PASSWORD || '',
+  employeeUser: (process.env.EMPLOYEE_USER || '').trim().toLowerCase(),
+  employeePassword: process.env.EMPLOYEE_PASSWORD || '',
+  employeeName: (process.env.EMPLOYEE_NAME || '').trim(),
 };
 
 // TRIAL_ENDS_AT acepta "2026-10-31" (vence al final de ese día, hora Argentina) o un ISO completo.

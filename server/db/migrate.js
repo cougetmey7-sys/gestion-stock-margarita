@@ -52,6 +52,24 @@ async function ensureSupport() {
   console.log(`OK: soporte creado (${config.supportUser})`);
 }
 
+// Usuario de empleado inicial (EMPLOYEE_USER / EMPLOYEE_PASSWORD). Se crea una sola vez:
+// si ya existe no se toca, así el dueño puede cambiarle la contraseña desde Configuración.
+async function ensureEmployee() {
+  if (!config.employeeUser || !config.employeePassword) return;
+  const existing = await query('SELECT id FROM users WHERE lower(username) = $1', [config.employeeUser]);
+  if (existing.rowCount) {
+    console.log(`OK: empleado listo (${config.employeeUser})`);
+    return;
+  }
+  const hash = await bcrypt.hash(config.employeePassword, 10);
+  await query(`INSERT INTO users (username, password_hash, name, role) VALUES ($1, $2, $3, 'employee')`, [
+    config.employeeUser,
+    hash,
+    config.employeeName || 'Empleado',
+  ]);
+  console.log(`OK: empleado creado (${config.employeeUser})`);
+}
+
 async function ensureSettings() {
   await query('UPDATE store_settings SET timezone = $1 WHERE id = 1', [config.storeTimezone]);
   const current = await query('SELECT name FROM store_settings WHERE id = 1');
@@ -228,6 +246,7 @@ async function migrate() {
   await ensureSettings();
   await ensureAdmin();
   await ensureSupport();
+  await ensureEmployee();
   await seedDemo();
   console.log('Migrations completed successfully.');
 }

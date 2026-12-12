@@ -33,6 +33,8 @@ Zona horaria por defecto: `America/Argentina/Buenos_Aires`. Moneda: `ARS`.
 
 El dueño crea los usuarios de empleados en **Configuración → Usuarios de empleados**.
 
+También se puede crear un empleado inicial con las variables `EMPLOYEE_USER`, `EMPLOYEE_PASSWORD` y `EMPLOYEE_NAME` (opcional): se crea una sola vez al arrancar y después se maneja desde Configuración.
+
 ## Stack
 
 | Capa | Tecnología |
